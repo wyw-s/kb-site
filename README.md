@@ -15,6 +15,24 @@ npm run dev        # 本地热更新预览
 npm run build      # 构建到 docs/.vuepress/dist
 ```
 
+## 首次部署（一次性，需要能访问 github.com 的网络）
+
+1. 开代理（如 Clash），配置 git 走它：
+   ```bash
+   git config --global http.proxy http://127.0.0.1:7897
+   git config --global https.proxy http://127.0.0.1:7897
+   ```
+2. 在 GitHub 网页新建一个**公开**空仓库（名字如 `kb-site`，不要勾选 README）。
+3. 关联远程并推送：
+   ```bash
+   git remote add origin https://github.com/<用户名>/kb-site.git
+   git branch -M main
+   git push -u origin main
+   ```
+4. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**。
+5. 首次 push 会触发 Actions 自动构建部署，完成后访问 `https://<用户名>.github.io/kb-site/`。
+6. 把 `docs/.vuepress/config.ts` 里的 `hostname` 改成真实域名，再 commit+push 一次。
+
 ## 更新流程
 
 1. 在本地 `工程技术笔记` 里新增/修改笔记
