@@ -91,11 +91,11 @@ async function main() {
   const manualFiles = await walk(MANUALS_SRC);
   const pdfs = manualFiles.filter((f) => f.toLowerCase().endsWith(".pdf"));
 
-  // filename -> 站内 URL
+  // filename -> 站内相对链接（相对手册索引页，base 无关，子路径部署也正确）
   const pdfUrl = new Map();
   for (const p of pdfs) {
     const rel = toPosix(path.relative(MANUALS_SRC, p));
-    pdfUrl.set(path.basename(p), `/manuals/${rel}`);
+    pdfUrl.set(path.basename(p), rel);
     await copyFile(p, path.join(PUBLIC_MANUALS, rel));
   }
 

@@ -19,12 +19,13 @@ export default defineUserConfig({
     },
   }),
   lang: "zh-CN",
+  // GitHub Pages 项目站部署在子路径 /kb-site/ 下，必须设 base，否则资源 404
+  base: "/kb-site/",
   title: "工程技术知识库",
   description: "PLC · 机器视觉 · 电气基础 的个人知识库",
 
   theme: hopeTheme({
-    // TODO(部署): 上线后改成真实域名，如 https://<user>.github.io/<repo>
-    hostname: "https://kb.example.com",
+    hostname: "https://wyw-s.github.io/kb-site",
 
     navbar: [
       { text: "首页", link: "/" },
