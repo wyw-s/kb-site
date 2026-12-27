@@ -8,6 +8,8 @@
 
 ## 本地使用
 
+> 需要 Node ≥ 22.22（本机用 nvm：`nvm use 24`）。
+
 ```bash
 npm install        # 首次
 npm run sync       # 把本地两个知识库目录同步进 docs/（双链自动转链接）
