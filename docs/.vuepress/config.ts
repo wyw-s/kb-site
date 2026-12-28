@@ -19,13 +19,13 @@ export default defineUserConfig({
     },
   }),
   lang: "zh-CN",
-  // GitHub Pages 项目站部署在子路径 /kb-site/ 下，必须设 base，否则资源 404
-  base: "/kb-site/",
+  // 自定义域名 kb.yahweh.top 部署在根路径，base 用默认 /
+  base: "/",
   title: "工程技术知识库",
   description: "PLC · 机器视觉 · 电气基础 的个人知识库",
 
   theme: hopeTheme({
-    hostname: "https://wyw-s.github.io/kb-site",
+    hostname: "https://kb.yahweh.top",
 
     navbar: [
       { text: "首页", link: "/" },
