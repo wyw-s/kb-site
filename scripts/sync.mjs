@@ -39,9 +39,18 @@ async function copyFile(src, dst) {
   await fs.copyFile(src, dst);
 }
 
+// 清空目录内容但保留目录本身：docs/notes 可能被某个终端/资源管理器当作 cwd 占着，
+// 直接 rm 整个目录会 EBUSY。
+async function emptyDir(dir) {
+  await fs.mkdir(dir, { recursive: true });
+  for (const e of await fs.readdir(dir)) {
+    await fs.rm(path.join(dir, e), { recursive: true, force: true });
+  }
+}
+
 async function main() {
   // ---------- 1. 笔记 ----------
-  await fs.rm(NOTES_DST, { recursive: true, force: true });
+  await emptyDir(NOTES_DST);
   const noteFiles = (await walk(NOTES_SRC)).filter((f) => f.endsWith(".md"));
 
   // name(不含 .md) -> 最终目标路径
